@@ -639,3 +639,61 @@ function copiarChavePix() {
         document.body.removeChild(textarea);
     });
 }
+// SISTEMA DE NOTIFICAÇÕES SANDUBA FRESH
+
+function mostrarAlerta(mensagem, tipo = "success") {
+
+    const container = document.getElementById("toast-container");
+
+    if (!container) return;
+
+    const configuracoes = {
+        success: {
+            icone: "✓",
+            titulo: "Tudo certo!"
+        },
+        error: {
+            icone: "✕",
+            titulo: "Ops! Algo deu errado"
+        },
+        warning: {
+            icone: "!",
+            titulo: "Atenção!"
+        }
+    };
+
+    const config = configuracoes[tipo] || configuracoes.success;
+
+    const alerta = document.createElement("div");
+    alerta.className = `toast ${tipo}`;
+
+    const icone = document.createElement("div");
+    icone.className = "toast-icon";
+    icone.textContent = config.icone;
+
+    const conteudo = document.createElement("div");
+    conteudo.className = "toast-content";
+
+    const titulo = document.createElement("strong");
+    titulo.textContent = config.titulo;
+
+    const texto = document.createElement("span");
+    texto.textContent = mensagem;
+
+    conteudo.appendChild(titulo);
+    conteudo.appendChild(texto);
+
+    alerta.appendChild(icone);
+    alerta.appendChild(conteudo);
+
+    container.appendChild(alerta);
+
+    setTimeout(() => {
+        alerta.classList.add("removing");
+
+        setTimeout(() => {
+            alerta.remove();
+        }, 300);
+
+    }, 3500);
+}
