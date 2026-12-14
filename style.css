@@ -815,3 +815,127 @@ button {
         max-width: none;
     }
 }
+/* ===== NOTIFICAÇÕES PREMIUM SANDUBA FRESH ===== */
+
+#toast-container {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    pointer-events: none;
+}
+
+.toast {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-left: 5px solid #27ae60;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.16);
+    pointer-events: auto;
+    animation: toastEntrada 0.35s ease forwards;
+}
+
+.toast-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(39, 174, 96, 0.13);
+    color: #27ae60;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-content strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.toast-content span {
+    display: block;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.toast-close {
+    color: var(--text-light);
+    font-size: 22px;
+    padding: 3px 6px;
+    align-self: flex-start;
+}
+
+.toast-close:hover {
+    color: var(--text);
+}
+
+.toast.error {
+    border-left-color: #e74c3c;
+}
+
+.toast.error .toast-icon {
+    background: rgba(231, 76, 60, 0.13);
+    color: #e74c3c;
+}
+
+.toast.warning {
+    border-left-color: #e5a323;
+}
+
+.toast.warning .toast-icon {
+    background: rgba(229, 163, 35, 0.13);
+    color: #e5a323;
+}
+
+.toast.removing {
+    animation: toastSaida 0.3s ease forwards;
+}
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSaida {
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+@media (max-width: 480px) {
+    #toast-container {
+        top: 14px;
+        left: 15px;
+        right: 15px;
+        width: auto;
+        max-width: none;
+    }
+}
