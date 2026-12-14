@@ -14,7 +14,7 @@ let products = JSON.parse(localStorage.getItem('sanduba_products')) || [
         category: "peru",
         description: "Sanduíche natural leve e saudável com finas fatias de peito de peru defumado.",
         ingredients: "Pão Integral, peito de peru defumado, requeijão cremoso, alface e tomate.",
-        price: 5.00,
+        price: 7.00,
         available: true,
         image: "img/peru.jpeg"
     },
@@ -24,7 +24,7 @@ let products = JSON.parse(localStorage.getItem('sanduba_products')) || [
         category: "atum",
         description: "Atum fresco selecionado com maionese artesanal e ervas finas.",
         ingredients: "Pão de Forma, atum sólido em óleo, maionese, milho e cebolinha.",
-        price: 5.00,
+        price: 7.00,
         available: true,
         image: "img/atum.jpeg"
     },
@@ -34,7 +34,7 @@ let products = JSON.parse(localStorage.getItem('sanduba_products')) || [
         category: "frango",
         description: "Sanduíche natural de frango desfiado temperado com ervas e um toque de cenoura.",
         ingredients: "Pão de Forma, frango desfiado, requeijão light, cenoura ralada e alface.",
-        price: 5.00,
+        price: 7.00,
         available: true,
         image: "img/frango.jpeg"
     },
