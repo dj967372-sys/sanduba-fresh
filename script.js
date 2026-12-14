@@ -639,13 +639,17 @@ function copiarChavePix() {
         document.body.removeChild(textarea);
     });
 }
-// SISTEMA DE NOTIFICAÇÕES SANDUBA FRESH
+// SISTEMA DE NOTIFICAÇÕES MODERNAS - SANDUBA FRESH
 
 function mostrarAlerta(mensagem, tipo = "success") {
+    let container = document.getElementById("toast-container");
 
-    const container = document.getElementById("toast-container");
-
-    if (!container) return;
+    // Cria o container automaticamente, caso não exista
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "toast-container";
+        document.body.appendChild(container);
+    }
 
     const configuracoes = {
         success: {
@@ -678,22 +682,58 @@ function mostrarAlerta(mensagem, tipo = "success") {
     titulo.textContent = config.titulo;
 
     const texto = document.createElement("span");
-    texto.textContent = mensagem;
+    texto.textContent = String(mensagem);
+
+    const fechar = document.createElement("button");
+    fechar.className = "toast-close";
+    fechar.type = "button";
+    fechar.textContent = "×";
+    fechar.setAttribute("aria-label", "Fechar notificação");
 
     conteudo.appendChild(titulo);
     conteudo.appendChild(texto);
 
     alerta.appendChild(icone);
     alerta.appendChild(conteudo);
+    alerta.appendChild(fechar);
 
     container.appendChild(alerta);
 
-    setTimeout(() => {
+    function removerAlerta() {
+        if (!alerta.isConnected) return;
+
         alerta.classList.add("removing");
 
         setTimeout(() => {
             alerta.remove();
         }, 300);
+    }
 
-    }, 3500);
+    fechar.addEventListener("click", removerAlerta);
+
+    setTimeout(removerAlerta, 4000);
 }
+
+// CONVERTE TODOS OS ALERTAS NATIVOS DO SITE EM NOTIFICAÇÕES MODERNAS
+window.alert = function(mensagem) {
+    const texto = String(mensagem).toLowerCase();
+
+    let tipo = "success";
+
+    if (
+        texto.includes("erro") ||
+        texto.includes("incorreta") ||
+        texto.includes("não foi possível") ||
+        texto.includes("falha")
+    ) {
+        tipo = "error";
+    } else if (
+        texto.includes("vazio") ||
+        texto.includes("atenção") ||
+        texto.includes("tempo acabou")
+    ) {
+        tipo = "warning";
+    }
+
+    mostrarAlerta(mensagem, tipo);
+};
