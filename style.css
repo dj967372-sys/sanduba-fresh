@@ -702,3 +702,116 @@ button {
         font-size: 32px;
     }
 }
+/* ===== ALERTAS MODERNOS SANDUBA FRESH ===== */
+
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.toast {
+    width: 340px;
+    max-width: calc(100vw - 30px);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-left: 5px solid #2d9b50;
+    border-radius: 13px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    pointer-events: auto;
+    animation: toastEntrada 0.35s ease forwards;
+}
+
+.toast-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(45, 155, 80, 0.12);
+    color: #2d9b50;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-content strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.toast-content span {
+    display: block;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+.toast.error {
+    border-left-color: #e74c3c;
+}
+
+.toast.error .toast-icon {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.12);
+}
+
+.toast.warning {
+    border-left-color: #e5a323;
+}
+
+.toast.warning .toast-icon {
+    color: #e5a323;
+    background: rgba(229, 163, 35, 0.12);
+}
+
+.toast.removing {
+    animation: toastSaida 0.3s ease forwards;
+}
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSaida {
+    to {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+}
+
+@media (max-width: 480px) {
+    #toast-container {
+        left: 15px;
+        right: 15px;
+        top: 15px;
+    }
+
+    .toast {
+        width: 100%;
+        max-width: none;
+    }
+}
