@@ -60,7 +60,40 @@ let products = JSON.parse(localStorage.getItem('sanduba_products')) || [
     }
 ];
 
+// CORREÇÃO AUTOMÁTICA DOS PREÇOS DOS SANDUÍCHES
+
+products = products.map(product => {
+    if (["frango", "peru", "atum"].includes(product.category)) {
+        return {
+            ...product,
+            price: 7.00
+        };
+    }
+
+    return product;
+});
+
+// Salva os preços atualizados
+localStorage.setItem('sanduba_products', JSON.stringify(products));
+
+// Recupera o carrinho
 let cart = JSON.parse(localStorage.getItem('sanduba_cart')) || [];
+
+// Atualiza também os preços dos produtos que já estavam no carrinho
+cart = cart.map(item => {
+    const produtoAtual = products.find(p => p.id === item.id);
+
+    if (produtoAtual) {
+        return {
+            ...item,
+            price: produtoAtual.price
+        };
+    }
+
+    return item;
+});
+
+localStorage.setItem('sanduba_cart', JSON.stringify(cart));
 
 // 3. Renderização do Cardápio e Filtros
 function renderProducts(filterCategory = 'todos', searchTerm = '') {
